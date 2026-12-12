@@ -1,25 +1,25 @@
-# 核心酱 V7.1
+# Multiple Universe Core-chan V7.1
 
-核心酱 V7.1 是一个 VRM 0.x 角色模型。本次调整眼眶、上睑和注视位置，保留紫色眼睛、脸型和眨眼表情。
+Core-chan V7.1 is a VRM 0.x character model. This revision refines the eye sockets, upper eyelids, and gaze while retaining the purple eyes, face shape, and blink expressions.
 
-![核心酱 V7 模型预览](preview/core-chan-v7-vrm.png)
+![Core-chan V7.1 model preview](preview/core-chan-v7-vrm.png)
 
-![核心酱 V7 正面、侧面和背面](preview/core-chan-v7-views.png)
+![Core-chan V7.1 front, side, and back views](preview/core-chan-v7-views.png)
 
-![V7 与 V7.1 眼部对照](preview/eye-v7.1-comparison.png)
+![Eye comparison between V7.0 and V7.1](preview/eye-v7.1-comparison.png)
 
-## 下载
+## Downloads
 
-- [下载 V7.1 VRM 模型](https://github.com/nekobyran/astracraft-core-v7/releases/latest/download/core-chan-v7.1.vrm)
-- [下载 V7.1 Blender 可编辑文件](https://github.com/nekobyran/astracraft-core-v7/releases/latest/download/core-chan-v7.1.blend)
-- [下载 V7.0 VRM 模型](https://github.com/nekobyran/astracraft-core-v7/releases/download/v7.0/core-chan-v7.vrm)
-- [查看发行版本](https://github.com/nekobyran/astracraft-core-v7/releases)
-- [眼部调整参数与检查范围](EYES.md)
+- [Download the V7.1 VRM model](https://github.com/nekobyran/multiple-universe-core-v7/releases/latest/download/core-chan-v7.1.vrm)
+- [Download the editable V7.1 Blender file](https://github.com/nekobyran/multiple-universe-core-v7/releases/latest/download/core-chan-v7.1.blend)
+- [Download the V7.0 VRM model](https://github.com/nekobyran/multiple-universe-core-v7/releases/download/v7.0/core-chan-v7.vrm)
+- [View releases](https://github.com/nekobyran/multiple-universe-core-v7/releases)
+- [Read the eye-refinement parameters and inspection scope](EYES.md)
 
-Blender 文件使用 4.5 LTS 保存，贴图已打包。
+The Blender file was saved with Blender 4.5 LTS and includes packed textures.
 
-## 使用与授权
+## License
 
-本仓库的模型和预览图使用 [署名—非商业性使用 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)（CC BY-NC 4.0）。使用和再分发时请署名 **Local Blender reconstruction**，提供许可协议链接，并说明是否修改。不得商业使用。完整条款以[许可协议正文](https://creativecommons.org/licenses/by-nc/4.0/legalcode)为准。
+The model and preview images are licensed under [Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). Credit **Local Blender reconstruction**, link to the license, and indicate changes when using or redistributing the work. Commercial use is not permitted. The [legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode) contains the full terms.
 
-预览图由 [three.js](https://github.com/mrdoob/three.js) 和 [three-vrm](https://github.com/pixiv/three-vrm) 加载本仓库的 VRM 后截取。这两个项目采用 MIT 许可。
+The preview images were captured after loading this repository's VRM with [three.js](https://github.com/mrdoob/three.js) and [three-vrm](https://github.com/pixiv/three-vrm). Both projects use the MIT license.

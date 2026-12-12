@@ -1,23 +1,23 @@
-# V7.1 眼部调整
+# V7.1 Eye Refinement
 
-模型坐标沿用 Blender 的米制坐标，正面朝向负 Y，向上为正 Z。模型原有紫色纹理和脸型保持不变。
+The model uses Blender coordinates in meters. The front faces negative Y and positive Z points upward. The original purple textures and face shape are unchanged.
 
-| 网格 | 本次调整 |
+| Mesh | Adjustment |
 | --- | --- |
-| `Portrait_Iris.L` 和 `Portrait_Iris.R` | 原虹膜的 X、Z 尺寸缩至 92%，各向鼻侧移动 0.6 毫米、向上移动 1.2 毫米，再贴回半径 42 毫米的球面 |
-| `Portrait_Sclera.L` 和 `Portrait_Sclera.R` | 上缘最多下移 0.85 毫米，位移向下缘渐隐 |
-| `Portrait_Upper_Eyelid.L` 和 `Portrait_Upper_Eyelid.R` | 睑缘最多下移 0.85 毫米，位移向皮肤外缘渐隐 |
-| `Portrait_Upper_Lash.L` 和 `Portrait_Upper_Lash.R` | 跟随上睑弧线，最多下移 0.85 毫米 |
-| `Portrait_Eye_Orbital_Rim.L` 和 `Portrait_Eye_Orbital_Rim.R` | 上半部内缘跟随上睑，最多下移 0.85 毫米，向外约 14.8 毫米渐隐 |
-| `Portrait_Eyelid_Cast_Shadow.L` 和 `Portrait_Eyelid_Cast_Shadow.R` | 不再显示旧阴影网格，以去除虹膜上的横向接缝 |
+| `Portrait_Iris.L` and `Portrait_Iris.R` | Scale the original X and Z dimensions to 92%, move each iris 0.6 mm toward the nose and 1.2 mm upward, then project it onto a sphere with a 42 mm radius |
+| `Portrait_Sclera.L` and `Portrait_Sclera.R` | Lower the upper edge by up to 0.85 mm, fading the displacement toward the lower edge |
+| `Portrait_Upper_Eyelid.L` and `Portrait_Upper_Eyelid.R` | Lower the eyelid edge by up to 0.85 mm, fading the displacement toward the outer skin edge |
+| `Portrait_Upper_Lash.L` and `Portrait_Upper_Lash.R` | Follow the upper eyelid curve and lower by up to 0.85 mm |
+| `Portrait_Eye_Orbital_Rim.L` and `Portrait_Eye_Orbital_Rim.R` | Move the upper inner rim with the eyelid by up to 0.85 mm, fading outward over about 14.8 mm |
+| `Portrait_Eyelid_Cast_Shadow.L` and `Portrait_Eyelid_Cast_Shadow.R` | Hide the old shadow meshes to remove the horizontal seam across the irises |
 
-虹膜球面中心的 Y 值为 -0.0336399 米，Z 值为 `(942 - 99.1) / 541` 米。左右球面中心的 X 值分别为正、负 0.02425 米。缩放以各虹膜原有包围盒的 X、Z 中点为中心。
+The iris sphere center has a Y value of -0.0336399 m and a Z value of `(942 - 99.1) / 541` m. Its X values are +0.02425 m for the left eye and -0.02425 m for the right eye. Scaling is centered on the X and Z midpoint of each original iris bounding box.
 
-上睑位移沿眼宽按 `sin(πt)^0.8` 平滑变化，`t` 从内眼角到外眼角取 0 至 1。`Blink.L` 和 `Blink.R` 的闭眼终态保持原位，`happy` 形变与基础网格同步位移。
+Upper eyelid displacement follows `sin(πt)^0.8` across the eye, with `t` ranging from 0 at the inner corner to 1 at the outer corner. The fully closed `Blink.L` and `Blink.R` targets remain in place, and the `happy` target receives the same vertex displacement as the base mesh.
 
-## 同步到 Blender
+## Synchronizing with Blender
 
-下式使用原网格位置，左眼 `s = 1`，右眼 `s = -1`。各虹膜的 `cx` 和 `cz` 是原虹膜包围盒的中心。
+The following equations use original mesh positions. Set `s = 1` for the left eye and `s = -1` for the right eye. The values `cx` and `cz` are the center of the original iris bounding box.
 
 ```text
 x_new = cx + 0.92 × (x - cx) - s × 0.0006
@@ -25,28 +25,28 @@ z_new = cz + 0.92 × (z - cz) + 0.0012
 y_new = -0.0336399 - sqrt(0.042² - (x_new - s × 0.02425)² - (z_new - 842.9/541)²)
 ```
 
-其余眼部网格按原眼型的上下轮廓计算位移。曲线使用分段三次插值，相邻斜率同号时内点切线取调和平均，异号时取零。
+The remaining eye meshes use the original upper and lower contours to calculate displacement. The curves use piecewise cubic interpolation. Interior tangents use the harmonic mean when neighboring slopes have the same sign, and zero otherwise.
 
 ```text
-上缘 = (345.2,97.95) (346.4,95.45) (348.4,93.45) (351.1,92.05) (354.0,91.7) (356.9,92.15) (359.5,93.0) (362.2,94.25) (364.6,96.1) (366.35,98.25)
-下缘 = (345.2,97.95) (346.2,101.8) (348.0,104.85) (350.5,106.65) (353.65,107.20) (356.65,107.13) (359.5,106.10) (362.1,104.45) (364.4,101.70) (366.35,98.25)
-p = 左眼取 333.5 + 541x，右眼取 333.16 - 541x
+upper = (345.2,97.95) (346.4,95.45) (348.4,93.45) (351.1,92.05) (354.0,91.7) (356.9,92.15) (359.5,93.0) (362.2,94.25) (364.6,96.1) (366.35,98.25)
+lower = (345.2,97.95) (346.2,101.8) (348.0,104.85) (350.5,106.65) (353.65,107.20) (356.65,107.13) (359.5,106.10) (362.1,104.45) (364.4,101.70) (366.35,98.25)
+p = 333.5 + 541x for the left eye, 333.16 - 541x for the right eye
 t = clamp((p - 345.2) / 21.15, 0, 1)
-右眼修正 = -0.12 + max(0, p - 359) × 0.029，左眼取 0
-top = (942 - 上缘(p) - 右眼修正) / 541
-bottom = (942 - 下缘(p) - 右眼修正) / 541
-z_new = z - 0.00085 × sin(πt)^0.8 × 权重
+adjustment = -0.12 + max(0, p - 359) × 0.029 for the right eye, 0 for the left eye
+top = (942 - upper(p) - adjustment) / 541
+bottom = (942 - lower(p) - adjustment) / 541
+z_new = z - 0.00085 × sin(πt)^0.8 × weight
 ```
 
-| 网格 | 权重 |
+| Mesh | Weight |
 | --- | --- |
-| 眼白 | `clamp((z - bottom) / max(top - bottom, 0.000001), 0, 1)` |
-| 上睑 | `clamp(1 - max(0, z - top) / ((2.8 + 1.9sin(πt))/541), 0, 1)^1.5` |
-| 上睫毛 | `1` |
-| 眼眶上半部 | `clamp(1 - max(0, z - top) / 0.0148, 0, 1)`，眼眶下半部取 `0` |
+| Sclera | `clamp((z - bottom) / max(top - bottom, 0.000001), 0, 1)` |
+| Upper eyelid | `clamp(1 - max(0, z - top) / ((2.8 + 1.9sin(πt))/541), 0, 1)^1.5` |
+| Upper lash | `1` |
+| Upper orbital rim | `clamp(1 - max(0, z - top) / 0.0148, 0, 1)` above the eye midpoint and `0` below it |
 
-预览使用 three-vrm 加载公开 VRM。检查覆盖正面与约 26° 斜侧、眼球左右旋转各 0.18 弧度、上下旋转各 0.12 弧度、半眨眼、闭眼及半眨眼时的左右转眼。在这些画面中未见明显眼白越过眼睑或眼睑穿插。
+The previews use three-vrm to load the published VRM. Inspection covered front and approximately 26° angled views, eye rotation of ±0.18 radians horizontally and ±0.12 radians vertically, half blinks, full blinks, and horizontal eye rotation during half blinks. No obvious sclera leakage or eyelid intersection was visible in those views.
 
-![正面、斜侧与眨眼对照](preview/eye-v7.1-comparison.png)
+![Front, angled, and blink comparison](preview/eye-v7.1-comparison.png)
 
-[眼球转动和眨眼截图](preview/eye-v7.1-motion-check.png) · [转眼与半眨眼组合截图](preview/eye-v7.1-combined-check.png)
+[Eye rotation and blink views](preview/eye-v7.1-motion-check.png) · [Eye rotation during half blinks](preview/eye-v7.1-combined-check.png)

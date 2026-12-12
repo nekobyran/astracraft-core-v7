@@ -1,7 +1,7 @@
-# CC BY-NC 4.0
+# Attribution-NonCommercial 4.0 International
 
-核心酱 V7 模型和本仓库的预览图采用 [知识共享署名—非商业性使用 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc/4.0/)授权。
+The Core-chan V7 model and this repository's preview images are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-署名请注明 **Local Blender reconstruction**，并附上本仓库链接。使用时须提供许可协议链接，修改后须说明改动。不得商业使用。
+Credit **Local Blender reconstruction** and include a link to this repository. Provide a link to the license and indicate any changes. Commercial use is not permitted.
 
-[许可协议正文](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
+[Full legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
